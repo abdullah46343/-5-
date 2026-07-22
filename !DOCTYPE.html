@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاحص مواصفات الجهاز الاحترافي</title>
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Header Styles --- */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Main Content & Form --- */
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 90%;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .user-selector-card, .specs-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        select {
+            padding: 0.75rem 1rem;
+            border-radius: 8rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* --- Specs Table Grid --- */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .spec-item {
+            background-color: var(--bg-color);
+            padding: 1rem;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .spec-item .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .spec-item .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .user-note {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- Footer Styles --- */
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر / رأس الموقع -->
+    <header>
+        <h1>منصة فحص جهاز المستخدم</h1>
+        <p>عرض تفاصيل ومواصفات العتاد حسب فئة الاستخدام والمجال</p>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <!-- قسم اختيار نوع المستخدم -->
+        <section class="user-selector-card">
+            <div class="form-group">
+                <label for="userType">اختر نوع طبيعة استخدامك:</label>
+                <select id="userType" onchange="updateView()">
+                    <option value="general">مستخدم عام (تصفح وأعمال مكتبية)</option>
+                    <option value="developer">مطور برمجيات / مهندس</option>
+                    <option value="gamer">جيمر / صانع محتوى مرئي</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- قسم عرض المواصفات -->
+        <section class="specs-card">
+            <h2>مواصفات الجهاز الحالية:</h2>
+            
+            <div class="specs-grid" id="specsGrid">
+                <!-- يتم ملء البيانات عبر JavaScript -->
+            </div>
+
+            <!-- ملاحظة تتغير حسب نوع المستخدم -->
+            <div class="user-note" id="userNote">
+                <!-- نص نصائح المستخدم -->
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر / تذييل الموقع -->
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة | تم التطوير بواسطة خبير واجهات المستخدم</p>
+    </footer>
+
+    <!-- السكريبت / JavaScript -->
+    <script>
+        // دالة لجلب مواصفات الجهاز والمنصة
+        function getDeviceSpecs() {
+            const nav = navigator;
+            
+            // تقدير الذاكرة الرام (تتاح في بعض المتصفحات الحديثة)
+            const ram = nav.deviceMemory ? `${nav.deviceMemory} GB أو أعلى` : 'غير مدعوم عبر المتصفح';
+            
+            // عدد الأنوية المنطقية للمعالج
+            const cores = nav.hardwareConcurrency ? `${nav.hardwareConcurrency} أنوية` : 'غير معروف';
+            
+            // نظام التشغيل والمحرك
+            const platform = nav.platform || 'غير معروف';
+
+            // أبعاد الشاشة
+            const screenRes = `${window.screen.width} x ${window.screen.height} px`;
+            
+            // حالة الاتصال بالإنترنت
+            const connection = nav.connection ? `${nav.connection.effectiveType.toUpperCase()} (${nav.connection.downlink} Mbps)` : 'غير متوفر';
+
+            return { ram, cores, platform, screenRes, connection };
+        }
+
+        // دالة تحديث الواجهة عند تغيير نوع المستخدم
+        function updateView() {
+            const userType = document.getElementById('userType').value;
+            const specsGrid = document.getElementById('specsGrid');
+            const userNote = document.getElementById('userNote');
+            const specs = getDeviceSpecs();
+
+            // 1. طباعة البيانات الأساسية للجهاز
+            specsGrid.innerHTML = `
+                <div class="spec-item">
+                    <span class="label">أنوية المعالج (Logical Cores)</span>
+                    <span class="value">${specs.cores}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="label">الذاكرة العشوائية (RAM)</span>
+                    <span class="value">${specs.ram}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="label">دقة الشاشة (Screen Resolution)</span>
+                    <span class="value">${specs.screenRes}</span>
+                </div>
+                <div class="spec-item">
+                    <span class="label">نظام التشغيل / المنصة</span>
+                    <span class="value">${specs.platform}</span>
+                </div>
+            `;
+
+            // 2. توفير تحليلات مخصصة حسب نوع المستخدم (الخبرة في فهم احتياج المستخدم)
+            if (userType === 'general') {
+                userNote.innerHTML = `
+                    <strong>💡 تقييم الاستخدام العام:</strong> جهازك يمتلك مواصفات كافية جداً للتصفح، مشاهدة الفيديو، والأعمال المكتبية اليومية.
+                `;
+            } else if (userType === 'developer') {
+                userNote.innerHTML = `
+                    <strong>💡 تقييم بيئة التطوير:</strong> بالنسبة للمطورين، يُفضل دائماً وجود 16GB RAM وأكثر لتشغيل بيئات التطوير (IDEs) والحاويات مثل Docker بنعومة.
+                `;
+            } else if (userType === 'gamer') {
+                userNote.innerHTML = `
+                    <strong>💡 تقييم الألعاب والأداء:</strong> دقة الشاشة الحالية هي <strong>${specs.screenRes}</strong>. لتشغيل الألعاب بكفاءة عالية، تأكد من تحديث تعريفات كارت الشاشة (GPU) بانتظام.
+                `;
+            }
+        }
+
+        // تشغيل الدالة فور تحميل الصفحة أول مرة
+        window.onload = updateView;
+    </script>
+</body>
+</html>
